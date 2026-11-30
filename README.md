@@ -1,6 +1,6 @@
 # mini-redis
 
-A Redis-compatible in-memory key-value store written in C++17. WIP (last update 11/23/26)
+A Redis-compatible in-memory key-value store written in C++17. WIP (last update 11/30/26)
 
 ## Prerequisites
 
@@ -18,13 +18,23 @@ cmake --build build
 
 ## Usage
 
+Start the server (default port 6379):
+
 ```bash
 ./build/mini-redis
-mini-redis> SET name tanav
-"+OK\r\n"
-mini-redis> GET name
-"$5\r\ntanav\r\n"
 ```
+
+Then connect with the official Redis client:
+
+```bash
+redis-cli PING
+redis-cli SET name tanav
+redis-cli GET name
+```
+
+Supported commands: `PING`, `ECHO`, `SET`, `GET`, `DEL`, `EXISTS`.
+
+To try commands without the network, run `./build/mini-redis --repl`.
 
 ## Tests
 
